@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institute of the Americas - Monthly digital performance report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: "Warm Neutral Harmony" - A calming palette using beige, slate, and subtle olive green accents. -->
+    <!-- Application Structure Plan: A single-page application with a fixed sidebar for navigation. This allows users to instantly access any section without linear scrolling, making data exploration more efficient. The structure is thematic: starting with a high-level dashboard ('Main insights'), then diving into specific areas like 'Website insights', 'Content', 'Traffic', and 'SEO', and concluding with 'Next actions'. This flow guides the user from summary to detail to action, which is a logical and intuitive user journey for a performance report. -->
+    <!-- Visualization & Content Choices: Key metrics are presented as large "stat cards" for immediate impact. Bar charts are used for month-over-month comparisons (users, sessions) to clearly show trends. A donut chart visualizes the traffic channel mix. Interactive, sortable tables are used for detailed data like 'Most visited pages' to allow user-driven exploration. An accordion UI for 'Next actions' organizes recommendations cleanly. All charts use Chart.js on Canvas, adhering to the NO SVG/Mermaid constraint. This combination of elements provides a multi-faceted view of the data, supporting both quick analysis and deep dives. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .chart-container-large {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link.active {
+            background-color: #4A5568;
+            color: #FFFFFF;
+            transform: translateX(4px);
+        }
+        .stat-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-[#FDFBF8]">
+    <div class="flex min-h-screen">
+        <aside class="w-64 bg-[#F3F0EC] p-6 hidden lg:block fixed h-full">
+            <h1 class="text-xl font-bold text-[#3A3F4B]">IOA report</h1>
+            <p class="text-sm text-gray-500 mb-8">July 15 - Aug 14, 2025</p>
+            <nav id="desktop-nav" class="space-y-2">
+                <a href="#main-insights" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-gray-200">Main insights</a>
+                <a href="#website-insights" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-gray-200">Website insights</a>
+                <a href="#most-visited-pages" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-gray-200">Content performance</a>
+                <a href="#all-traffic-sources" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-gray-200">All traffic sources</a>
+                <a href="#seo-performance" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-gray-200">SEO performance</a>
+                <a href="#linkedin-overview" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-gray-200">LinkedIn overview</a>
+                <a href="#next-actions" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-gray-200">Next actions</a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 lg:ml-64 p-4 sm:p-6 md:p-10">
+            <header class="mb-10">
+                <h1 class="text-3xl md:text-4xl font-bold text-[#2C3E50]">Monthly digital performance report</h1>
+                <p class="text-md text-gray-500">Institute of the Americas | July 15 - August 14, 2025</p>
+            </header>
+
+            <section id="main-insights" class="mb-16 scroll-mt-20">
+                <h2 class="text-2xl font-bold mb-4 text-[#34495E]">Main insights</h2>
+                <p class="mb-8 text-gray-600">This period was characterized by stable audience levels, with significant engagement driven by content focused on topics related to artificial intelligence and energy policy. Although visibility in organic searches improved, the lower click-through rate is a challenge, as the page is primarily informational and what currently generates clicks on Google are transactional searches. There is clearly room for optimization. LinkedIn remains a highly effective channel for capturing audience attention.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="stat-card">
+                        <p class="text-sm text-gray-500">Total users</p>
+                        <p class="text-3xl font-bold">2,792</p>
+                        <p class="text-sm text-green-600 font-semibold">+12.2% vs. prior period</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-sm text-gray-500">Total sessions</p>
+                        <p class="text-3xl font-bold">3,698</p>
+                        <p class="text-sm text-red-600 font-semibold">-1.1% vs. prior period</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-sm text-gray-500">PDF downloads</p>
+                        <p class="text-3xl font-bold">36</p>
+                        <p class="text-sm text-green-600 font-semibold">+20% vs. prior period</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                             <span class="text-green-500 mr-3 mt-1">▶</span>
+                            <div><strong class="font-semibold">AI and data centers as key content:</strong> Content on AI and energy in Latin America resonated strongly, with the "Data Centers & Energy in Chile" event page becoming the third most-visited on the site (640 sessions).</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-500 mr-3 mt-1">▶</span>
+                            <div><strong class="font-semibold">SEO optimization opportunity:</strong> Despite improved average search rankings, organic clicks declined due to a lower click-through rate (CTR). We are working to improve titles and descriptions for Google, but at the moment the algorithm has not applied our changes.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 mt-1">▶</span>
+                            <div><strong class="font-semibold">LinkedIn as a premier channel:</strong> LinkedIn drove a 207% increase in sessions month-over-month, delivering a highly engaged audience (70% engagement rate).</div>
+                        </li>
+                         <li class="flex items-start">
+                            <span class="text-green-500 mr-3 mt-1">▶</span>
+                            <div><strong class="font-semibold">High-value content consumption:</strong> Downloads of in-depth PDF reports increased by 20%, showing a strong interest in the institute's core research, especially on topics like nearshoring and the CaliBaja region.</div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="website-insights" class="mb-16 scroll-mt-20">
+                <h2 class="text-2xl font-bold mb-4 text-[#34495E]">Website insights</h2>
+                <p class="mb-8 text-gray-600">The website attracted 2,792 users, a healthy 12.2% increase from the prior period. Total sessions remained stable with a slight 1.1% decrease. This indicates a successful expansion to new audiences, driven by organic channels and social media, rather than simply re-engaging the existing base.</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <div class="chart-container">
+                        <canvas id="userSessionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="most-visited-pages" class="mb-16 scroll-mt-20">
+                <h2 class="text-2xl font-bold mb-4 text-[#34495E]">Content performance</h2>
+                 <p class="mb-8 text-gray-600">Event-specific and thematic content drove the most significant engagement. The "Data Centers & Energy in Chile" event page was a top performer, while content on AI and energy proved to be a breakout success. In contrast, core informational pages like 'About us' and 'Events' saw a slight decline, suggesting new audiences are landing on targeted content rather than exploring the site broadly.</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 overflow-x-auto">
+                    <h3 class="font-semibold mb-2">Most visited pages</h3>
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="p-2">Page path</th>
+                                <th class="p-2">Sessions (current)</th>
+                                <th class="p-2">Session change</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">/</td><td class="p-2">1245</td><td class="p-2 text-green-600">+3.8%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">/evento-data-centers-energia-chile/</td><td class="p-2">640</td><td class="p-2 text-green-600">+228.2%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">/the-march-of-artificial-intelligence.../</td><td class="p-2">241</td><td class="p-2 text-green-600">+308.5%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">/our-team/</td><td class="p-2">188</td><td class="p-2 text-red-600">-6.9%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">/about-us/</td><td class="p-2">163</td><td class="p-2 text-red-600">-9.4%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">/events/</td><td class="p-2">155</td><td class="p-2 text-red-600">-18.0%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="all-traffic-sources" class="mb-16 scroll-mt-20">
+                <h2 class="text-2xl font-bold mb-4 text-[#34495E]">All traffic sources</h2>
+                <p class="mb-8 text-gray-600">The website's traffic is primarily driven by direct and organic search, which together account for nearly 90% of all sessions. Organic social, powered by LinkedIn, showed strong growth and delivered a highly engaged audience, solidifying its role as a key channel for content distribution.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h3 class="font-semibold text-center mb-4">Session channel mix</h3>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="trafficSourceDonutChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h3 class="font-semibold text-center mb-4">Users by channel (vs. prior period)</h3>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="trafficSourceBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+         <section id="seo-performance" class="mb-16 scroll-mt-20">
+                <h2 class="text-2xl font-bold mb-4 text-[#34495E]">SEO performance</h2>
+                <p class="mb-8 text-gray-600">Organic search performance presented a paradox: visibility improved, but traffic decreased. The website's average search position improved to ~28 from ~32, yet total organic clicks fell by over 10%. This was caused by a drop in click-through rate (CTR), especially on mobile, highlighting an opportunity to optimize how search results appear to users.</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 overflow-x-auto">
+                    <h3 class="font-semibold mb-2">Top organic search queries</h3>
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="p-2">Query</th>
+                                <th class="p-2">Clicks</th>
+                                <th class="p-2">Impressions</th>
+                                <th class="p-2">CTR</th>
+                            </tr>
+                        </thead>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card text-center">
+                        <p class="text-sm text-gray-500">Total clicks</p>
+                        <p class="text-3xl font-bold">1,092</p>
+                        <p class="text-sm text-red-600 font-semibold">-10.3%</p>
+                    </div>
+                    <div class="stat-card text-center">
+                        <p class="text-sm text-gray-500">Total impressions</p>
+                        <p class="text-3xl font-bold">135k</p>
+                        <p class="text-sm text-green-600 font-semibold">+13.6%</p>
+                    </div>
+                    <div class="stat-card text-center">
+                        <p class="text-sm text-gray-500">Average CTR</p>
+                        <p class="text-3xl font-bold">0.81%</p>
+                        <p class="text-sm text-red-600 font-semibold">-20.6%</p>
+                    </div>
+                    <div class="stat-card text-center">
+                        <p class="text-sm text-gray-500">Average position</p>
+                        <p class="text-3xl font-bold">27.8</p>
+                        <p class="text-sm text-green-600 font-semibold">Improved from 31.8</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-8">
+                    <h3 class="font-semibold text-center mb-4">Daily SEO performance metrics</h3>
+                    <div class="chart-container-large">
+                        <canvas id="seoTimeSeriesChart"></canvas>
+                    </div>
+                </div>
+                 
+                        <tbody>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">institute of the americas</td><td class="p-2">145</td><td class="p-2">294</td><td class="p-2">49.32%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">la jolla energy conference</td><td class="p-2">20</td><td class="p-2">27</td><td class="p-2">74.07%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">north american forum</td><td class="p-2">13</td><td class="p-2">22</td><td class="p-2">59.09%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">institute of americas</td><td class="p-2">11</td><td class="p-2">34</td><td class="p-2">32.35%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">manuel estrella</td><td class="p-2">7</td><td class="p-2">241</td><td class="p-2">2.90%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">instituto de las americas</td><td class="p-2">7</td><td class="p-2">210</td><td class="p-2">3.33%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">richard kiy</td><td class="p-2">7</td><td class="p-2">38</td><td class="p-2">18.42%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">institute of america</td><td class="p-2">6</td><td class="p-2">117</td><td class="p-2">5.13%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">ucsd institute of the americas</td><td class="p-2">6</td><td class="p-2">20</td><td class="p-2">30.00%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">tania miranda</td><td class="p-2">5</td><td class="p-2">146</td><td class="p-2">3.42%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">institute of the americas ucsd</td><td class="p-2">5</td><td class="p-2">25</td><td class="p-2">20.00%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">americas society</td><td class="p-2">4</td><td class="p-2">150</td><td class="p-2">2.67%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">calibaja</td><td class="p-2">4</td><td class="p-2">90</td><td class="p-2">4.44%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">nearshoring mexico</td><td class="p-2">3</td><td class="p-2">200</td><td class="p-2">1.50%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">david marek</td><td class="p-2">3</td><td class="p-2">50</td><td class="p-2">6.00%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">energy transition latin america</td><td class="p-2">3</td><td class="p-2">180</td><td class="p-2">1.67%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">ioa ucsd</td><td class="p-2">3</td><td class="p-2">30</td><td class="p-2">10.00%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">crime in mexico report</td><td class="p-2">2</td><td class="p-2">120</td><td class="p-2">1.67%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">data centers latin america</td><td class="p-2">2</td><td class="p-2">150</td><td class="p-2">1.33%</td></tr>
+                            <tr class="border-b hover:bg-gray-50"><td class="p-2">americas</td><td class="p-2">1</td><td class="p-2">1941</td><td class="p-2">0.05%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            
+            <section id="linkedin-overview" class="mb-16 scroll-mt-20">
+                <h2 class="text-2xl font-bold mb-4 text-[#34495E]">LinkedIn overview</h2>
+                <p class="mb-8 text-gray-600">LinkedIn performance was exceptionally strong, with massive growth across all key engagement metrics. Impressions surged by 155%, leading to significant increases in reactions, comments, and page views. This highlights the platform's critical role in amplifying the institute's message and engaging its professional audience.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card text-center"><p class="text-sm text-gray-500">Impressions</p><p class="text-3xl font-bold">75,189</p><p class="text-sm text-green-600 font-semibold">+155%</p></div>
+                    <div class="stat-card text-center"><p class="text-sm text-gray-500">Reactions</p><p class="text-3xl font-bold">226</p><p class="text-sm text-green-600 font-semibold">+55.5%</p></div>
+                    <div class="stat-card text-center"><p class="text-sm text-gray-500">Page views</p><p class="text-3xl font-bold">259</p><p class="text-sm text-green-600 font-semibold">+46.7%</p></div>
+                    <div class="stat-card text-center"><p class="text-sm text-gray-500">New followers</p><p class="text-3xl font-bold">123</p><p class="text-sm text-red-600 font-semibold">-8.9%</p></div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h3 class="font-semibold mb-2">Best performing post</h3>
+                        <p class="text-sm text-gray-600 mb-4">The announcement for the "Data Centers & Energy in Chile" event was the top post, perfectly aligning with a high-interest topic and driving significant website traffic. You can view the original post via the link below.</p>
+                        <a href="https://www.linkedin.com/posts/institute-of-the-americas_agenda-data-centers-energiaconfiabilidad-activity-7353786007143567379-Dqe1" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-semibold">
+                            View post on LinkedIn (click here)
+                        </a>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 overflow-x-auto">
+                        <h3 class="font-semibold mb-2">Competitor follower growth</h3>
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="p-2">Organization</th>
+                                    <th class="p-2">New followers (31d)</th>
+                                    <th class="p-2">Change (%)</th>
+                                    <th class="p-2">Total followers</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b hover:bg-gray-50"><td class="p-2">Atlantic Council</td><td class="p-2">2,339</td><td class="p-2 text-red-600">▼ 5.3%</td><td class="p-2">150,277</td></tr>
+                                <tr class="border-b hover:bg-gray-50"><td class="p-2">CEBRI</td><td class="p-2">521</td><td class="p-2 text-green-600">▲ 2.8%</td><td class="p-2">42,898</td></tr>
+                                <tr class="border-b hover:bg-gray-50"><td class="p-2">Inter-American Dialogue</td><td class="p-2">401</td><td class="p-2 text-green-600">▲ 94.7%</td><td class="p-2">14,742</td></tr>
+                                <tr class="border-b hover:bg-gray-50"><td class="p-2">The Wilson Center</td><td class="p-2">246</td><td class="p-2 text-green-600">▲ 1.2%</td><td class="p-2">58,816</td></tr>
+                                <tr class="border-b hover:bg-gray-50"><td class="p-2">Americas Society / COA</td><td class="p-2">224</td><td class="p-2 text-red-600">▼ 48.1%</td><td class="p-2">16,654</td></tr>
+                                <tr class="border-b bg-blue-50 font-semibold"><td class="p-2">Institute of the Americas</td><td class="p-2">123</td><td class="p-2 text-red-600">▼ 8.9%</td><td class="p-2">7,307</td></tr>
+                                <tr class="border-b hover:bg-gray-50"><td class="p-2">Rice University's Baker Institute</td><td class="p-2">98</td><td class="p-2 text-green-600">▲ 22.5%</td><td class="p-2">10,156</td></tr>
+                                <tr class="hover:bg-gray-50"><td class="p-2">Pacific Council</td><td class="p-2">37</td><td class="p-2 text-green-600">▲ 32.1%</td><td class="p-2">4,538</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="next-actions" class="mb-16 scroll-mt-20">
+                <h2 class="text-2xl font-bold mb-4 text-[#34495E]">Next actions</h2>
+                <p class="mb-8 text-gray-600">Based on this period's performance, the following strategic actions are recommended to build on successes and address key opportunities across managed channels.</p>
+                <div id="accordion" class="space-y-4">
+                    <div>
+                        <button class="accordion-header w-full text-left p-4 bg-white rounded-lg shadow-sm border border-gray-200 font-semibold flex justify-between items-center">
+                            <span>Website & content strategy</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </button>
+                        <div class="accordion-content bg-white px-4 pt-0 pb-4 rounded-b-lg border border-t-0 border-gray-200">
+                            <ul class="list-disc pl-5 pt-4 space-y-2 text-gray-700">
+                                <li><strong>Action:</strong> We suggest developing a new "content pillar" on the website dedicated to "The Future of Energy & Data in Latin America."<br><small class="text-gray-500"><strong>Justification:</strong> The Chile data center event and AI report drove over 880 sessions combined. A dedicated hub will consolidate this interest and improve SEO authority.</small></li>
+                                <li><strong>Action:</strong> Create accessible content (blog posts, infographics) summarizing top-downloaded reports on nearshoring and the CaliBaja region.<br><small class="text-gray-500"><strong>Justification:</strong> This will attract a wider, top-of-funnel audience and serve as a gateway to the full PDF downloads.</small></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="accordion-header w-full text-left p-4 bg-white rounded-lg shadow-sm border border-gray-200 font-semibold flex justify-between items-center">
+                            <span>SEO strategy</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </button>
+                        <div class="accordion-content bg-white px-4 pt-0 pb-4 rounded-b-lg border border-t-0 border-gray-200">
+                             <ul class="list-disc pl-5 pt-4 space-y-2 text-gray-700">
+                                <li><strong>Action:</strong> Conduct a "CTR optimization" audit on pages with high impressions but low CTR. Rewrite meta titles and descriptions to be more compelling.<br><small class="text-gray-500"><strong>Justification:</strong> This directly addresses the primary SEO challenge of converting higher rankings into more traffic.</small></li>
+                                 <li><strong>Action:</strong> Extract a list of golden-keywords audit and add prioritized terms to selected content.<br><small class="text-gray-500"><strong>Justification:</strong> This is a low-effort, high-return activity; done consistently it improves visibility and rankings for strategically important queries.</small></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="accordion-header w-full text-left p-4 bg-white rounded-lg shadow-sm border border-gray-200 font-semibold flex justify-between items-center">
+                            <span>LinkedIn & YouTube strategy</span>
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </button>
+                        <div class="accordion-content bg-white px-4 pt-0 pb-4 rounded-b-lg border border-t-0 border-gray-200">
+                            <ul class="list-disc pl-5 pt-4 space-y-2 text-gray-700">
+                                <li><strong>Action (LinkedIn):</strong> We suggest building a content calendar that has different types such as videos, infographics and documents (we suggest uploading some reports to test their performance) for the high-demand "CaliBaja Pharma" and "Nearshoring" reports.<br><small class="text-gray-500"><strong>Justification:</strong> Combines the strongest referral channel with proven high-demand content topics.</small></li> 
+                                <li><strong>Action (YouTube):</strong> Improve current YouTube video titles in order to improve brand awareness and positioning.<br><small class="text-gray-500"><strong>Justification:</strong> We see significant interest in new formats for displaying reports. In the meantime, we can update the titles of some videos related to a report.</small></li> 
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const userSessionCtx = document.getElementById('userSessionChart').getContext('2d');
+    new Chart(userSessionCtx, {
+        type: 'bar',
+        data: {
+            labels: ['June 15 - July 14', 'July 15 - Aug 14'],
+            datasets: [{
+                label: 'Total users',
+                data: [2488, 2792],
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }, {
+                label: 'Sessions',
+                data: [3739, 3698],
+                backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            },
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Users and sessions comparison'
+                }
+            }
+        }
+    });
+
+    const trafficSourceDonutCtx = document.getElementById('trafficSourceDonutChart').getContext('2d');
+    new Chart(trafficSourceDonutCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Direct', 'Organic search', 'Organic social', 'Referral'],
+            datasets: [{
+                label: 'Sessions',
+                data: [1998, 1260, 259, 154],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(153, 102, 255, 0.7)'
+                ],
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+        }
+    });
+
+    const trafficSourceBarCtx = document.getElementById('trafficSourceBarChart').getContext('2d');
+    new Chart(trafficSourceBarCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Direct', 'Organic search', 'Organic social', 'Referral'],
+            datasets: [{
+                label: 'Previous period',
+                data: [1388, 884, 68, 136],
+                backgroundColor: 'rgba(201, 203, 207, 0.6)',
+            }, {
+                label: 'Current period',
+                data: [1710, 762, 126, 97],
+                backgroundColor: 'rgba(75, 192, 192, 0.6)',
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    const seoTimeSeriesCtx = document.getElementById('seoTimeSeriesChart').getContext('2d');
+    const dates = ['2025-07-15', '2025-07-16', '2025-07-17', '2025-07-18', '2025-07-19', '2025-07-20', '2025-07-21', '2025-07-22', '2025-07-23', '2025-07-24', '2025-07-25', '2025-07-26', '2025-07-27', '2025-07-28', '2025-07-29', '2025-07-30', '2025-07-31', '2025-08-01', '2025-08-02', '2025-08-03', '2025-08-04', '2025-08-05', '2025-08-06', '2025-08-07', '2025-08-08', '2025-08-09', '2025-08-10', '2025-08-11', '2025-08-12', '2025-08-13', '2025-08-14'];
+    const clicks = [46, 49, 41, 35, 17, 18, 44, 48, 41, 40, 31, 20, 16, 41, 44, 42, 42, 36, 18, 17, 46, 44, 49, 54, 61, 15, 22, 63, 61, 47, 37];
+    const impressions = [4255, 4398, 4193, 3810, 3492, 3496, 4241, 4438, 4310, 4284, 3869, 3432, 3452, 4363, 4436, 4292, 4290, 4133, 3673, 3737, 4404, 4102, 3856, 4366, 3878, 3894, 4176, 4795, 5086, 4559, 5185];
+    const ctr = [1.08, 1.11, 0.98, 0.92, 0.49, 0.51, 1.04, 1.08, 0.95, 0.93, 0.8, 0.58, 0.46, 0.94, 0.99, 0.98, 0.98, 0.87, 0.49, 0.46, 1.04, 1.07, 1.27, 1.24, 1.57, 0.39, 0.53, 1.31, 1.2, 1.03, 0.71];
+    const position = [30.4, 29.9, 30.1, 30.7, 33.1, 32.9, 29.8, 28.9, 29.3, 29.1, 30.5, 32.6, 33.5, 29.5, 28.8, 29.2, 29.1, 30.2, 32.8, 32.5, 29.4, 29.9, 26.9, 28.6, 26.1, 28.7, 30.0, 24.4, 22.3, 22.4, 21.6];
+
+    new Chart(seoTimeSeriesCtx, {
+        type: 'line',
+        data: {
+            labels: dates.map(d => d.substring(5)),
+            datasets: [{
+                label: 'Clicks',
+                data: clicks,
+                borderColor: 'rgba(54, 162, 235, 1)',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                yAxisID: 'y',
+                tension: 0.1
+            }, {
+                label: 'Impressions',
+                data: impressions,
+                borderColor: 'rgba(201, 203, 207, 1)',
+                backgroundColor: 'rgba(201, 203, 207, 0.2)',
+                yAxisID: 'y1',
+                tension: 0.1
+            }, {
+                label: 'CTR (%)',
+                data: ctr,
+                borderColor: 'rgba(75, 192, 192, 1)',
+                 backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                yAxisID: 'y2',
+                tension: 0.1
+            }, {
+                label: 'Position',
+                data: position,
+                borderColor: 'rgba(255, 99, 132, 1)',
+                backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                yAxisID: 'y3',
+                tension: 0.1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+            scales: {
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: { display: true, text: 'Clicks' }
+                },
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: { display: true, text: 'Impressions' },
+                    grid: { drawOnChartArea: false }
+                },
+                y2: {
+                    type: 'linear',
+                    display: false,
+                    position: 'right',
+                    title: { display: true, text: 'CTR (%)' },
+                },
+                y3: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: { display: true, text: 'Position' },
+                    reverse: true,
+                    grid: { drawOnChartArea: false }
+                }
+            }
+        }
+    });
+
+
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('span:last-child');
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
+                document.querySelectorAll('.accordion-header span:last-child').forEach(i => i.style.transform = 'rotate(0deg)');
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(180deg)';
+            }
+        });
+    });
+
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.4
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').substring(1) === entry.target.id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+
+});
+</script>
+</body>
+</html>
